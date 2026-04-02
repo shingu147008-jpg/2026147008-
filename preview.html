@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>연애 스타일 테스트</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #ffeef2;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #ff7aa2;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #ff4f87;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>💘 나의 연애 스타일 테스트</h2>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "데이트 스타일은?",
+        a: [
+            { text: "분위기 있는 장소", type: "romantic" },
+            { text: "재밌는 액티비티", type: "passionate" },
+            { text: "가성비 좋은 곳", type: "realistic" },
+            { text: "편안한 카페", type: "stable" },
+            { text: "즉흥 여행", type: "free" }
+        ]
+    },
+    {
+        q: "연락 빈도는?",
+        a: [
+            { text: "자주 해야함", type: "romantic" },
+            { text: "뜨겁게 몰아서", type: "passionate" },
+            { text: "필요할 때만", type: "realistic" },
+            { text: "꾸준하게", type: "stable" },
+            { text: "자유롭게", type: "free" }
+        ]
+    },
+    {
+        q: "갈등이 생기면?",
+        a: [
+            { text: "감정적으로 표현", type: "romantic" },
+            { text: "폭발 후 화해", type: "passionate" },
+            { text: "논리적으로 해결", type: "realistic" },
+            { text: "차분하게 대화", type: "stable" },
+            { text: "시간 두고 해결", type: "free" }
+        ]
+    },
+    {
+        q: "연애에서 중요한 것은?",
+        a: [
+            { text: "감정", type: "romantic" },
+            { text: "설렘", type: "passionate" },
+            { text: "현실성", type: "realistic" },
+            { text: "안정감", type: "stable" },
+            { text: "자유", type: "free" }
+        ]
+    },
+    {
+        q: "이상적인 연애는?",
+        a: [
+            { text: "영화 같은 사랑", type: "romantic" },
+            { text: "불타는 사랑", type: "passionate" },
+            { text: "현실적인 파트너", type: "realistic" },
+            { text: "편안한 동반자", type: "stable" },
+            { text: "서로 존중하는 자유연애", type: "free" }
+        ]
+    }
+];
+
+let current = 0;
+let scores = {
+    romantic: 0,
+    passionate: 0,
+    realistic: 0,
+    stable: 0,
+    free: 0
+};
+
+function showQuestion() {
+    const quiz = document.getElementById("quiz");
+    if (current >= questions.length) {
+        showResult();
+        return;
+    }
+
+    let q = questions[current];
+    quiz.innerHTML = `<h3>${q.q}</h3>`;
+
+    q.a.forEach(answer => {
+        let btn = document.createElement("button");
+        btn.innerText = answer.text;
+        btn.onclick = () => {
+            scores[answer.type]++;
+            current++;
+            showQuestion();
+        };
+        quiz.appendChild(btn);
+    });
+}
+
+function showResult() {
+    const quiz = document.getElementById("quiz");
+
+    let result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+    const descriptions = {
+        romantic: "💖 로맨틱형: 감정을 중요시하는 사랑꾼",
+        passionate: "🔥 열정형: 강렬하고 뜨거운 연애",
+        realistic: "🧊 현실형: 안정과 현실을 중시",
+        stable: "🌿 안정형: 편안하고 지속적인 관계",
+        free: "🎭 자유형: 구속 없는 자유로운 연애"
+    };
+
+    const match = {
+        romantic: "🔥 열정형",
+        passionate: "🌿 안정형",
+        realistic: "💖 로맨틱형",
+        stable: "🎭 자유형",
+        free: "🧊 현실형"
+    };
+
+    quiz.innerHTML = `
+        <h2>당신의 연애 스타일</h2>
+        <p>${descriptions[result]}</p>
+        <h3>💑 잘 맞는 스타일</h3>
+        <p>${match[result]}</p>
+        <button onclick="location.reload()">다시하기</button>
+    `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
